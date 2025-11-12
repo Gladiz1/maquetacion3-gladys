@@ -1,0 +1,61 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  
+  body {
+    background-color: #282c34;
+    font-family: sans-serif;
+    font-size: 3rem;
+  }
+  
+  /* ====== Contenedor principal ====== */
+  .grid-container {
+    display: grid;
+  
+    /* Ejemplos de configuración:
+    grid-template-columns: 100px 20% 1fr 2fr;
+    grid-template-columns: 240px 240px 240px 240px;
+    12 columnas de 240px: grid-template-columns: repeat(12, 240px);
+    */
+  
+    /* Auto-ajuste según el tamaño disponible */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-auto-rows: minmax(200px, auto);
+    gap: 20px;
+    padding: 20px;
+    grid-auto-flow: dense; /* Rellena huecos cuando hay elementos .wide o .tall */
+  }
+  
+  /* ====== Ítems de la galería ====== */
+  .grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    background-color: #03afff;
+    border-radius: 4px;
+    transition: transform 0.3s ease-in-out;
+  
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Efecto hover */
+  .grid-item:hover {
+    filter: opacity(0.9);
+    transform: scale(1.04);
+  }
+  
+  /* ====== Ítems grandes ====== */
+  @media (min-width: 600px) {
+    .wide {
+      grid-column: span 2;
+    }
+  
+    .tall {
+      grid-row: span 2;
+    }
+  }
+  
